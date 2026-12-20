@@ -12,14 +12,12 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-import tensorflow as tf
-from tensorflow import keras
 
 # =============================================================================
 # CONFIG
 # =============================================================================
 ARTEFACTS_DIR = Path(__file__).resolve().parent / "artefacts"
-MODEL_PATH = ARTEFACTS_DIR / "modele_satisfaction.keras"
+MODEL_PATH = ARTEFACTS_DIR / "poids_modele.npz"  # poids extraits du .keras (sans TensorFlow)
 PREPROC_PATH = ARTEFACTS_DIR / "preprocesseur.joblib"
 META_PATH = ARTEFACTS_DIR / "metadata.json"
 
@@ -174,13 +172,26 @@ def load_artefacts():
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
             f"Modèle introuvable : {MODEL_PATH}\n"
-            "Exécutez d'abord le notebook d'entraînement."
+            "Vérifiez que poids_modele.npz est dans le dossier artefacts/."
         )
-    model = keras.models.load_model(MODEL_PATH)
+    model = dict(np.load(MODEL_PATH))
     preprocesseur = joblib.load(PREPROC_PATH)
     with open(META_PATH, encoding="utf-8") as f:
         metadata = json.load(f)
     return model, preprocesseur, metadata
+
+
+def forward(w: dict, x: np.ndarray) -> np.ndarray:
+    """Propagation avant de l'ANN (inférence) :
+    Dense(relu) -> BatchNorm -> Dense(relu) -> BatchNorm -> Dense(sigmoïde).
+    Les Dropout sont inactifs à l'inférence."""
+    eps = 1e-3  # epsilon de BatchNormalization dans Keras
+    h = np.maximum(x @ w["W0"] + w["b0"], 0)
+    h = (h - w["mean0"]) / np.sqrt(w["var0"] + eps) * w["gamma0"] + w["beta0"]
+    h = np.maximum(h @ w["W1"] + w["b1"], 0)
+    h = (h - w["mean1"]) / np.sqrt(w["var1"] + eps) * w["gamma1"] + w["beta1"]
+    z = h @ w["W2"] + w["b2"]
+    return 1.0 / (1.0 + np.exp(-z))
 
 
 def predict_passenger(model, preprocesseur, metadata: dict, passenger: dict):
@@ -193,7 +204,7 @@ def predict_passenger(model, preprocesseur, metadata: dict, passenger: dict):
             row[col] = 0
 
     x = preprocesseur.transform(row[features]).astype("float32")
-    proba = float(model.predict(x, verbose=0)[0, 0])
+    proba = float(forward(model, x)[0, 0])
     label = classes[int(proba >= 0.5)]
     return label, proba
 
