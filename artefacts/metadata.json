@@ -1,0 +1,250 @@
+{
+  "cible": "satisfaction",
+  "classes": [
+    "neutral or dissatisfied",
+    "satisfied"
+  ],
+  "variables_finales": [
+    "Gender",
+    "Customer Type",
+    "Age",
+    "Type of Travel",
+    "Class",
+    "Flight Distance",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+    "Total_Delay",
+    "Delay_Diff",
+    "Has_Departure_Delay",
+    "Has_Arrival_Delay",
+    "Severe_Delay",
+    "Service_Score_Mean",
+    "Service_Score_Min",
+    "Service_Score_Std",
+    "Distance_per_Age"
+  ],
+  "champs_saisie": {
+    "Gender": {
+      "type": "categorie",
+      "valeurs": [
+        "Female",
+        "Male"
+      ]
+    },
+    "Customer Type": {
+      "type": "categorie",
+      "valeurs": [
+        "Loyal Customer",
+        "disloyal Customer"
+      ]
+    },
+    "Age": {
+      "type": "nombre",
+      "min": 7.0,
+      "max": 85.0,
+      "defaut": 40.0,
+      "entier": true
+    },
+    "Type of Travel": {
+      "type": "categorie",
+      "valeurs": [
+        "Business travel",
+        "Personal Travel"
+      ]
+    },
+    "Class": {
+      "type": "categorie",
+      "valeurs": [
+        "Business",
+        "Eco",
+        "Eco Plus"
+      ]
+    },
+    "Flight Distance": {
+      "type": "nombre",
+      "min": 31.0,
+      "max": 4983.0,
+      "defaut": 853.0,
+      "entier": true
+    },
+    "Inflight wifi service": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 3.0,
+      "entier": true
+    },
+    "Departure/Arrival time convenient": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 3.0,
+      "entier": true
+    },
+    "Ease of Online booking": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 3.0,
+      "entier": true
+    },
+    "Gate location": {
+      "type": "nombre",
+      "min": 1.0,
+      "max": 5.0,
+      "defaut": 3.0,
+      "entier": true
+    },
+    "Food and drink": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 3.0,
+      "entier": true
+    },
+    "Online boarding": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 4.0,
+      "entier": true
+    },
+    "Seat comfort": {
+      "type": "nombre",
+      "min": 1.0,
+      "max": 5.0,
+      "defaut": 4.0,
+      "entier": true
+    },
+    "Inflight entertainment": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 4.0,
+      "entier": true
+    },
+    "On-board service": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 4.0,
+      "entier": true
+    },
+    "Leg room service": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 4.0,
+      "entier": true
+    },
+    "Baggage handling": {
+      "type": "nombre",
+      "min": 1.0,
+      "max": 5.0,
+      "defaut": 4.0,
+      "entier": true
+    },
+    "Checkin service": {
+      "type": "nombre",
+      "min": 1.0,
+      "max": 5.0,
+      "defaut": 3.0,
+      "entier": true
+    },
+    "Inflight service": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 4.0,
+      "entier": true
+    },
+    "Cleanliness": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 3.0,
+      "entier": true
+    },
+    "Departure Delay in Minutes": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 951.0,
+      "defaut": 0.0,
+      "entier": true
+    },
+    "Arrival Delay in Minutes": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 940.0,
+      "defaut": 0.0,
+      "entier": false
+    }
+  },
+  "hyperparametres": {
+    "n_couches": 2,
+    "l2": 1.98769185309841e-06,
+    "dropout": 0.30000000000000004,
+    "unites_0": 96,
+    "learning_rate": 0.0009004695738283428,
+    "unites_1": 224,
+    "unites_2": 160,
+    "unites_3": 192
+  },
+  "metriques_test": {
+    "accuracy": 0.9509879394405953,
+    "accuracy_equilibree": 0.9492010685928145,
+    "f1": 0.9436411920920625,
+    "auc": 0.99152756262556
+  },
+  "comparaison_modeles": [
+    {
+      "Modèle": "HistGradientBoosting",
+      "Accuracy": 0.9586861688478316,
+      "Balanced Acc": 0.9564439077001887,
+      "F1": 0.9522396914862059,
+      "AUC": 0.9925293683891381
+    },
+    {
+      "Modèle": "ANN TensorFlow",
+      "Accuracy": 0.9509879394405953,
+      "Balanced Acc": 0.9492010685928145,
+      "F1": 0.9436411920920625,
+      "AUC": 0.99152756262556
+    },
+    {
+      "Modèle": "Random Forest",
+      "Accuracy": 0.9466256094431614,
+      "Balanced Acc": 0.9455666819776025,
+      "F1": 0.9390743995313415,
+      "AUC": 0.9872414809079402
+    },
+    {
+      "Modèle": "Logistic Regression",
+      "Accuracy": 0.8796510136002053,
+      "Balanced Acc": 0.8783122821333142,
+      "F1": 0.8635437881873728,
+      "AUC": 0.9379615672338131
+    },
+    {
+      "Modèle": "Dummy (most_frequent)",
+      "Accuracy": 0.560944316140621,
+      "Balanced Acc": 0.5,
+      "F1": 0.0,
+      "AUC": 0.5
+    }
+  ]
+}
